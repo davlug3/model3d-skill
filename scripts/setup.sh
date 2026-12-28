@@ -3,5 +3,5 @@
 set -euo pipefail
 command -v uv >/dev/null || { curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"; }
 uv venv -p 3.11 "$HOME/.model3d"
-VIRTUAL_ENV="$HOME/.model3d" uv pip install bpy==4.2.0 pillow
+uv pip install --python "$HOME/.model3d/bin/python" bpy==4.2.0 pillow
 "$HOME/.model3d/bin/python" -c "import bpy; print('Blender', bpy.app.version_string)"
